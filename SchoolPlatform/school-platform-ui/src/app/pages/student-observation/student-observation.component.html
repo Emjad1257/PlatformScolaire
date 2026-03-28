@@ -1,0 +1,55 @@
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <h3>Student Observation</h3>
+
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="onSave()">
+      <div class="mb-3">
+        <label class="form-label">Behavior</label>
+        <input class="form-control" [(ngModel)]="formData.behavior" name="behavior" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Motivation</label>
+        <input class="form-control" [(ngModel)]="formData.motivation" name="motivation" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Academic Performance</label>
+        <input class="form-control" [(ngModel)]="formData.academicPerformance" name="academicPerformance" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Notes</label>
+        <textarea class="form-control" [(ngModel)]="formData.notes" name="notes" rows="4"></textarea>
+      </div>
+
+      <button class="btn btn-primary w-100" type="submit">
+        Save Observation
+      </button>
+    </form>
+
+    <hr class="my-4">
+
+    <h4>Observation History</h4>
+
+    <div *ngFor="let o of observations" class="border rounded p-3 mb-3">
+      <p><strong>Behavior:</strong> {{ o.behavior }}</p>
+      <p><strong>Motivation:</strong> {{ o.motivation }}</p>
+      <p><strong>Academic Performance:</strong> {{ o.academicPerformance }}</p>
+      <p><strong>Notes:</strong> {{ o.notes }}</p>
+      <p><strong>Date:</strong> {{ o.createdAt | date:'short' }}</p>
+    </div>
+
+    <div *ngIf="observations.length === 0" class="text-muted">
+      No observations yet.
+    </div>
+  </div>
+</div>

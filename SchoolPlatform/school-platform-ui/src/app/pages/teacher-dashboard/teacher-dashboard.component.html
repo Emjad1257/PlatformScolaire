@@ -1,0 +1,31 @@
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <h2>Teacher Dashboard</h2>
+
+    <p><strong>Teacher:</strong> {{ fullName }}</p>
+    <p><strong>Role:</strong> {{ role }}</p>
+    <p><strong>School ID:</strong> {{ schoolId }}</p>
+    <p><strong>Can Add Student:</strong> {{ canAddStudent ? 'Yes' : 'No' }}</p>
+    <p><strong>Can Create Class:</strong> {{ canCreateClass ? 'Yes' : 'No' }}</p>
+
+    <div class="mt-4 d-flex gap-2 flex-wrap">
+      <button *ngIf="canCreateClass" class="btn btn-primary" routerLink="/create-class">
+        Create Class
+      </button>
+
+      <button *ngIf="canAddStudent" class="btn btn-success" routerLink="/create-student">
+        Add Student
+      </button>
+
+      <button class="btn btn-outline-secondary" routerLink="/my-classes">
+        My Classes
+      </button>
+
+      <button class="btn btn-outline-secondary" routerLink="/my-students">
+        My Students
+      </button>
+    </div>
+
+    <button class="btn btn-danger mt-4" (click)="logout()">Logout</button>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<nav class="navbar navbar-expand-lg navbar-dark topbar px-3">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" routerLink="/login">
+      🎓 School Platform
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbar">
+      <div class="navbar-nav ms-auto align-items-center">
+        <a class="nav-link" routerLink="/login">Login</a>
+        <a class="nav-link" routerLink="/director-register">Director</a>
+        <a class="nav-link" routerLink="/teacher-register">Teacher / Head</a>
+        <a class="nav-link" routerLink="/director-dashboard">Director Dashboard</a>
+        <a class="nav-link" routerLink="/teacher-dashboard">Teacher Dashboard</a>
+        <a class="nav-link" routerLink="/head-department-dashboard">Head Department</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <router-outlet></router-outlet>
+</div>

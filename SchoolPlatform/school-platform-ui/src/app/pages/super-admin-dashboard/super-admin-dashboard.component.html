@@ -1,0 +1,145 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Super Admin Dashboard</h2>
+
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <form (ngSubmit)="onRegisterDirectorSchool()" #form="ngForm">
+    <h5 class="mb-3">Director Information</h5>
+
+    <div class="mb-3">
+      <label class="form-label">Full Name</label>
+      <input type="text" class="form-control" [(ngModel)]="formData.fullName" name="fullName" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-control" [(ngModel)]="formData.email" name="email" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-control" [(ngModel)]="formData.password" name="password" required>
+    </div>
+
+    <hr>
+
+    <h5 class="mb-3">School Information</h5>
+
+    <div class="mb-3">
+      <label class="form-label">School Name</label>
+      <input type="text" class="form-control" [(ngModel)]="formData.schoolName" name="schoolName" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Country</label>
+      <input type="text" class="form-control" [(ngModel)]="formData.country" name="country" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Address</label>
+      <input type="text" class="form-control" [(ngModel)]="formData.address" name="address" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Academic Email</label>
+      <input type="email" class="form-control" [(ngModel)]="formData.academicEmail" name="academicEmail" required>
+    </div>
+
+    <hr>
+
+    <h5 class="mb-3">School Year</h5>
+
+    <div class="mb-3">
+      <label class="form-label">School Year Start Date</label>
+      <input type="date" class="form-control" [(ngModel)]="formData.schoolYearStartDate" name="schoolYearStartDate" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">School Year End Date</label>
+      <input type="date" class="form-control" [(ngModel)]="formData.schoolYearEndDate" name="schoolYearEndDate" required>
+    </div>
+
+    <hr>
+
+    <h5 class="mb-3">Subscription</h5>
+
+    <div class="mb-3">
+      <label class="form-label">Subscription Duration (Months)</label>
+      <input type="number" class="form-control" [(ngModel)]="formData.subscriptionDurationInMonths" name="subscriptionDurationInMonths" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Subscription Start Date</label>
+      <input type="date" class="form-control" [(ngModel)]="formData.subscriptionStartDate" name="subscriptionStartDate" required>
+    </div>
+
+    <div class="mt-4 mb-5">
+      <button type="submit" class="btn btn-primary w-100" [disabled]="form.invalid">
+        Create Director And School
+      </button>
+    </div>
+  </form>
+
+  <hr class="my-5">
+
+  <h4 class="mb-3">All Schools In Platform</h4>
+
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>School</th>
+        <th>Academic Email</th>
+        <th>School Year Start</th>
+        <th>School Year End</th>
+        <th>Subscription Start</th>
+        <th>Subscription End</th>
+        <th>Active</th>
+        <th>Accepted</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of schools">
+        <td>{{ s.id }}</td>
+        <td>{{ s.schoolName }}</td>
+        <td>{{ s.academicEmail }}</td>
+        <td>{{ s.schoolYearStartDate | date:'yyyy-MM-dd' }}</td>
+        <td>{{ s.schoolYearEndDate | date:'yyyy-MM-dd' }}</td>
+        <td>{{ s.subscriptionStartDate | date:'yyyy-MM-dd' }}</td>
+        <td>{{ s.subscriptionEndDate | date:'yyyy-MM-dd' }}</td>
+        <td>{{ s.isActive ? 'Yes' : 'No' }}</td>
+        <td>{{ s.isAcceptedBySuperAdmin ? 'Yes' : 'No' }}</td>
+        <td>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-sm btn-danger" (click)="onBlockSchool(s.id)">
+              Block
+            </button>
+
+            <button class="btn btn-sm btn-success" (click)="onUnblockSchool(s.id)">
+              Unblock
+            </button>
+
+            <button class="btn btn-sm btn-primary" (click)="onAcceptSchool(s.id)">
+              Accept
+            </button>
+
+            <button class="btn btn-sm btn-secondary" (click)="onRejectSchool(s.id)">
+              Reject
+            </button>
+          </div>
+        </td>
+      </tr>
+
+      <tr *ngIf="schools.length === 0">
+        <td colspan="10" class="text-center">No schools found</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

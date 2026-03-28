@@ -1,0 +1,68 @@
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <h2>Add Student</h2>
+
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="create()">
+      <div class="mb-3">
+        <label class="form-label">Student Code</label>
+        <input [(ngModel)]="form.studentCode"
+               name="studentCode"
+               class="form-control"
+               required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input [(ngModel)]="form.fullName"
+               name="fullName"
+               class="form-control"
+               required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Date Of Birth</label>
+        <input [(ngModel)]="form.dateOfBirth"
+               name="dateOfBirth"
+               type="date"
+               class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Gender</label>
+        <input [(ngModel)]="form.gender"
+               name="gender"
+               class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Address</label>
+        <input [(ngModel)]="form.address"
+               name="address"
+               class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Class</label>
+        <select [(ngModel)]="form.classRoomId"
+                name="classRoomId"
+                class="form-select"
+                required>
+          <option [ngValue]="0">Select class</option>
+          <option *ngFor="let c of classes" [ngValue]="c.id">
+            {{ c.className }} - {{ c.level }} - {{ c.schoolYear }}
+          </option>
+        </select>
+      </div>
+
+      <button class="btn btn-success" type="submit">Create</button>
+    </form>
+  </div>
+</div>

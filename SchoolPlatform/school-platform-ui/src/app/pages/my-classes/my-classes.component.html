@@ -1,0 +1,45 @@
+<div class="container mt-5">
+  <h3>My Classes</h3>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <p><strong>Total classes:</strong> {{ classes.length }}</p>
+
+  <table class="table table-bordered mt-3">
+    <thead>
+      <tr>
+        <th>Class</th>
+        <th>Level</th>
+        <th>Year</th>
+        <th>Students</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let c of classes; trackBy: trackByClassId">
+        <td>{{ c.className }}</td>
+        <td>{{ c.level }}</td>
+        <td>{{ c.schoolYear }}</td>
+        <td>{{ c.studentCount }}</td>
+        <td>
+          <button class="btn btn-sm btn-primary"
+                  [routerLink]="['/class-students', c.id]">
+            View Students
+          </button>
+        </td>
+      </tr>
+
+      <tr *ngIf="classes.length === 0">
+        <td colspan="5" class="text-center">No classes found</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h5>Debug</h5>
+  <pre>{{ classes | json }}</pre>
+</div>

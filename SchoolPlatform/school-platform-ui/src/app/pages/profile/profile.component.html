@@ -1,0 +1,32 @@
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <h3>My Profile</h3>
+
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="onUpdateProfile()">
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input class="form-control" [(ngModel)]="formData.fullName" name="fullName" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Phone</label>
+        <input class="form-control" [(ngModel)]="formData.phone" name="phone">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Address</label>
+        <input class="form-control" [(ngModel)]="formData.address" name="address">
+      </div>
+
+      <button class="btn btn-success w-100" type="submit">Update Profile</button>
+    </form>
+  </div>
+</div>
