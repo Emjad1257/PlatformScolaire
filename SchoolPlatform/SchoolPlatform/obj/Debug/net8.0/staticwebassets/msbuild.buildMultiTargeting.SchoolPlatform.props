@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\SchoolPlatform.props" />
-</Project>
